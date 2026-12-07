@@ -18,12 +18,11 @@ const notes = {
   art: ['Handmade: glass, wood, string', 'The collection of finished pieces across three materials.'],
   woodworking: ['The Workshop', 'A closer look at woodworking objects and how they were made.'],
   writings: ['A Few Words', 'Poems, prose, and thoughts along the way.'],
-  diconium: ['Applied AI at diconium', 'Enterprise architecture, client work, and talks.'],
   archives: ['The Archives', 'Older stories and writing from the blog.']
 };
 const caption = document.querySelector('#object-caption');
 function describe(key) {
-  const [title, text] = notes[key] || ['Eight objects. Eight ways in.', 'Choose an object. Follow your curiosity.'];
+  const [title, text] = notes[key] || ['Seven objects. Seven ways in.', 'Choose an object. Follow your curiosity.'];
   caption.replaceChildren(document.createTextNode(title), document.createElement('br'));
   const span = document.createElement('span'); span.textContent = text; caption.append(span);
   links.forEach(a => a.classList.toggle('is-active', a.dataset.object === key));
@@ -158,24 +157,6 @@ function startStudio() {
   box(1.4,.06,.48,cream,1.18,1.63,-1.64,business);
   for(let r=0;r<4;r++)for(let c=0;c<15;c++)box(.068,.023,.065,iron,.55+c*.089,1.672,-1.80+r*.091,business);
   register('business',business,[1.18,3.12,-2.25]);
-  // A conference badge stands between the turntable and the monitor.
-  const badge = new THREE.Group();
-  badge.position.set(-.42, 1.57, -1.65);
-  badge.rotation.y = .3;
-  room.add(badge);
-  box(.82, .08, .38, darkWood, 0, .04, 0, badge);
-  box(.74, .53, .06, brass, 0, .32, 0, badge);
-  const badgePrint = textTexture(512, 340, (ctx, w, h) => {
-    ctx.fillStyle = '#222f33'; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = '#eab58b'; ctx.fillRect(0, 0, w, 38);
-    ctx.fillStyle = '#fff4df'; ctx.font = 'bold 84px sans-serif';
-    ctx.fillText('diconium', 46, 187);
-    ctx.font = '36px monospace'; ctx.fillText('APPLIED AI', 50, 261);
-  });
-  const badgeFace = new THREE.Mesh(new THREE.PlaneGeometry(.70, .49), new THREE.MeshBasicMaterial({map: badgePrint}));
-  badgeFace.position.set(0, .32, .032);
-  badge.add(badgeFace);
-  register('diconium', badge, [-.42, 1.92, -1.65]);
   // The lamp has a visible shade, cable, and warm interior.
   const lampShade=new THREE.Mesh(new THREE.ConeGeometry(.6,.5,32,1,true),new THREE.MeshStandardMaterial({color:'#53736a',side:THREE.DoubleSide,metalness:.2,roughness:.5}));lampShade.position.set(3.05,3.99,-1.95);room.add(lampShade);
   cylinder(.045,.045,1.0,iron,3.05,4.72,-1.95);sphere(.13,new THREE.MeshBasicMaterial({color:'#ffe1a0'}),3.05,3.80,-1.95);
